@@ -3,6 +3,7 @@ import { checkAuthentication } from '../../util/auth';
 import Footer from '../components/Footer';
 import DeleteAccount from './DeleteAccount';
 import ProfilePicture from './ProfilePicture';
+import UserInfo from './UserInfo';
 
 export const metadata = {
   title: 'Profile',
@@ -26,22 +27,7 @@ export default async function Profile() {
       >
         <ProfilePicture profileImgSrc={profileImgSrc} />
         <div>
-          <table>
-            <tbody>
-              <tr>
-                <td className="pt-4">Email:</td>
-                <td className="pl-8 pt-4">{user.email}</td>
-              </tr>
-              <tr>
-                <td className="pt-4">Name:</td>
-                <td className="pl-8 pt-4">{user.givenName}</td>
-              </tr>
-              <tr>
-                <td className="pt-4">Surname:</td>
-                <td className="pl-8 pt-4">{user.familyName}</td>
-              </tr>
-            </tbody>
-          </table>
+          <UserInfo user={user} />
           <div className="mt-8">
             <LogoutButton />
             <DeleteAccount />
