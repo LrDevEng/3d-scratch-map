@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import { type User } from '../../migrations/00000-createTableUsers';
 import type { UserResponseBodyUpdate } from '../api/users/route';
 import CloseButton from '../components/CloseButton';
@@ -39,7 +40,9 @@ export default function UserInfo({ user }: Props) {
             const data: UserResponseBodyUpdate = await response.json();
 
             if ('error' in data) {
-              console.error(data.error);
+              toast.error('Error: Could not update user info.');
+            } else {
+              toast.success('Success: User info updated.');
             }
             setEdit(false);
             router.refresh();
