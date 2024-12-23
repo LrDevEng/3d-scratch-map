@@ -1,6 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import toast from 'react-hot-toast';
+import type { UserResponseBodyUpdate } from '../api/users/route';
+import ErrorMessage from '../components/ErrorMessage';
 import { Setting, useSettings } from '../stores/useSettings';
 
 export default function ChangePassword() {
@@ -9,6 +12,7 @@ export default function ChangePassword() {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [passwordRepeat, setPasswordRepeat] = useState('');
+  const [errors, setErrors] = useState<{ message: string }[]>([]);
 
   return (
     <div className="w-full mt-4">
@@ -21,7 +25,38 @@ export default function ChangePassword() {
         </button>
       )}
       {setting === Setting.changePassword && (
-        <form>
+        <form
+          onSubmit={async (event) => {
+            event.preventDefault();
+
+            if (newPassword !== passwordRepeat) {
+              setErrors([{ message: 'New passwords must match.' }]);
+              return;
+            }
+
+            const response = await fetch('api/password', {
+              method: 'PATCH',
+              body: JSON.stringify({
+                currentPassword,
+                newPassword,
+              }),
+            });
+
+            const data: UserResponseBodyUpdate = await response.json();
+
+            if ('error' in data) {
+              setErrors([{ message: data.error }]);
+              return;
+            }
+
+            setErrors([]);
+            setCurrentPassword('');
+            setNewPassword('');
+            setPasswordRepeat('');
+            updateSetting(Setting.overview);
+            toast.success('Success: Password updated.');
+          }}
+        >
           <div className="flex flex-col">
             <div className="input input-bordered flex items-center gap-2">
               <svg
@@ -45,7 +80,6 @@ export default function ChangePassword() {
                   setCurrentPassword(event.currentTarget.value)
                 }
                 required
-                data-test-id="landing-page-form-password-repeat"
               />
             </div>
 
@@ -69,7 +103,6 @@ export default function ChangePassword() {
                 value={newPassword}
                 onChange={(event) => setNewPassword(event.currentTarget.value)}
                 required
-                data-test-id="landing-page-form-password-repeat"
               />
             </div>
 
@@ -95,7 +128,6 @@ export default function ChangePassword() {
                   setPasswordRepeat(event.currentTarget.value)
                 }
                 required
-                data-test-id="landing-page-form-password-repeat"
               />
             </div>
             <button className="btn btn-primary w-full mt-4">Save</button>
@@ -103,6 +135,7 @@ export default function ChangePassword() {
               className="btn btn-primary w-full mt-4"
               onClick={(event) => {
                 event.preventDefault();
+                setErrors([]);
                 setCurrentPassword('');
                 setNewPassword('');
                 setPasswordRepeat('');
@@ -111,6 +144,15 @@ export default function ChangePassword() {
             >
               Cancel
             </button>
+          </div>
+
+          {/* Display error messages */}
+          <div className="mt-8">
+            {errors.map((error) => (
+              <div key={`error-${error.message}`}>
+                <ErrorMessage>{error.message.toLowerCase()}</ErrorMessage>
+              </div>
+            ))}
           </div>
         </form>
       )}
