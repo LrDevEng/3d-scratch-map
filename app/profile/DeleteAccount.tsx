@@ -1,27 +1,28 @@
 'use client';
 
-import { useState } from 'react';
+import { Setting, useSettings } from '../stores/useSettings';
 import DeleteUserButton from './DeleteUserButton';
 
 export default function DeleteAccount() {
-  const [showDeleteButton, setShowDeleteButton] = useState(false);
+  const setting = useSettings((state) => state.setting);
+  const updateSetting = useSettings((state) => state.update);
 
   return (
     <div className="w-full my-4">
-      {!showDeleteButton && (
+      {setting === Setting.overview && (
         <button
           data-test-id="profile-page-delete-account-button"
           className="btn btn-error w-full"
-          onClick={() => setShowDeleteButton(true)}
+          onClick={() => updateSetting(Setting.deleteAccount)}
         >
           Delete Account
         </button>
       )}
-      {showDeleteButton && <DeleteUserButton />}
-      {showDeleteButton && (
+      {setting === Setting.deleteAccount && <DeleteUserButton />}
+      {setting === Setting.deleteAccount && (
         <button
           className="btn btn-primary w-full mt-4"
-          onClick={() => setShowDeleteButton(false)}
+          onClick={() => updateSetting(Setting.overview)}
         >
           Cancel
         </button>

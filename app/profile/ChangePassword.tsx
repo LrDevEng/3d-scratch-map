@@ -1,24 +1,26 @@
 'use client';
 
 import { useState } from 'react';
+import { Setting, useSettings } from '../stores/useSettings';
 
 export default function ChangePassword() {
-  const [showForm, setShowForm] = useState(false);
+  const setting = useSettings((state) => state.setting);
+  const updateSetting = useSettings((state) => state.update);
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [passwordRepeat, setPasswordRepeat] = useState('');
 
   return (
     <div className="w-full mt-4">
-      {!showForm && (
+      {setting === Setting.overview && (
         <button
           className="btn btn-warning w-full"
-          onClick={() => setShowForm(true)}
+          onClick={() => updateSetting(Setting.changePassword)}
         >
           Change Password
         </button>
       )}
-      {showForm && (
+      {setting === Setting.changePassword && (
         <form>
           <div className="flex flex-col">
             <div className="input input-bordered flex items-center gap-2">
@@ -104,7 +106,7 @@ export default function ChangePassword() {
                 setCurrentPassword('');
                 setNewPassword('');
                 setPasswordRepeat('');
-                setShowForm(false);
+                updateSetting(Setting.overview);
               }}
             >
               Cancel
