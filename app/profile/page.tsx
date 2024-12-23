@@ -1,6 +1,7 @@
 import LogoutButton from '../(home)/(auth)/logout/LogoutButton';
 import { checkAuthentication } from '../../util/auth';
 import Footer from '../components/Footer';
+import ChangePassword from './ChangePassword';
 import DeleteAccount from './DeleteAccount';
 import ProfilePicture from './ProfilePicture';
 import UserInfo from './UserInfo';
@@ -30,6 +31,7 @@ export default async function Profile() {
           <UserInfo user={user} />
           <div className="mt-8">
             <LogoutButton />
+            <ChangePassword />
             <DeleteAccount />
           </div>
         </div>

@@ -7,11 +7,11 @@ export default function DeleteAccount() {
   const [showDeleteButton, setShowDeleteButton] = useState(false);
 
   return (
-    <div className="w-full mt-4">
+    <div className="w-full my-4">
       {!showDeleteButton && (
         <button
           data-test-id="profile-page-delete-account-button"
-          className="btn btn-warning w-full"
+          className="btn btn-error w-full"
           onClick={() => setShowDeleteButton(true)}
         >
           Delete Account
