@@ -16,6 +16,7 @@ Bon voyage.
 - TypeScript/JavaScript
 - HTML/CSS
 - Tailwind CSS
+- Zustand state management
 - Google Gemini
 - RESTful APIs
 - Cloudinary API

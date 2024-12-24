@@ -28,6 +28,28 @@ export const getUser = cache(async (sessionToken: Session['token']) => {
   return user;
 });
 
+export const getUserWithPasswordHash = cache(
+  async (sessionToken: Session['token']) => {
+    const [user] = await sql<UserWithPasswordHash[]>`
+      SELECT
+        users.id,
+        users.email,
+        users.given_name,
+        users.family_name,
+        users.image_url,
+        users.password_hash
+      FROM
+        users
+        JOIN sessions ON sessions.user_id = users.id
+      WHERE
+        sessions.token = ${sessionToken}
+        AND sessions.expiry_timestamp > now()
+    `;
+
+    return user;
+  },
+);
+
 export const updateUser = cache(
   async (
     sessionToken: Session['token'],
@@ -73,6 +95,40 @@ export const updateUserInfo = cache(
         sessions.token = ${sessionToken}
         AND sessions.expiry_timestamp > now()
         AND users.id = ${updatedUser.id}
+      RETURNING
+        users.id,
+        users.email,
+        users.given_name,
+        users.family_name,
+        users.image_url
+    `;
+
+    return user;
+  },
+);
+
+export const updateUserPassword = cache(
+  async (
+    sessionToken: Session['token'],
+    passwordHash: UserWithPasswordHash['passwordHash'],
+  ) => {
+    const [user] = await sql<User[]>`
+      UPDATE users
+      SET
+        password_hash = ${passwordHash}
+      FROM
+        sessions
+      WHERE
+        sessions.token = ${sessionToken}
+        AND sessions.expiry_timestamp > now()
+        AND users.id = (
+          SELECT
+            user_id
+          FROM
+            sessions
+          WHERE
+            token = ${sessionToken}
+        )
       RETURNING
         users.id,
         users.email,

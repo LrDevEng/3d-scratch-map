@@ -15,6 +15,11 @@ export const userSchemaUpdate = z.object({
   familyName: z.string().min(1),
 });
 
+export const userSchemaUpdatePassword = z.object({
+  currentPassword: z.string().min(8),
+  newPassword: z.string().min(8),
+});
+
 export const userSchemaProfilePicture = z.object({
   imageUrl: z.string(),
 });
