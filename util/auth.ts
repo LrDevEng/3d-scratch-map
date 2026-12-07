@@ -1,3 +1,4 @@
+import type { Route } from 'next';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getUser } from '../database/users';
@@ -12,7 +13,7 @@ export async function checkAuthentication(returnTo: string | undefined) {
   // 3. If user doesn't exist, redirect to login page
   const redirectionPath = returnTo ? `/log-in?returnTo=${returnTo}` : '/log-in';
   if (!user) {
-    redirect(redirectionPath);
+    redirect(redirectionPath as Route);
   }
 
   return { user, sessionTokenCookie };

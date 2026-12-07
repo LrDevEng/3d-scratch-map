@@ -10,6 +10,9 @@
     "migrate": "ley --require tsx/cjs",
     "start": "next start"
   },
+  "engines": {
+    "node": "24.x"
+  },
   "dependencies": {
     "@emoji-mart/data": "^1.2.1",
     "@emoji-mart/react": "^1.1.1",
@@ -22,11 +25,11 @@
     "dayjs": "^1.11.13",
     "dotenv-safe": "^9.1.0",
     "emoji-mart": "^5.6.0",
-    "next": "15.0.1",
+    "next": "15.5.29",
     "pg": "^8.13.1",
     "postgres": "^3.4.5",
-    "react": "19.0.0-rc-69d4b800-20241021",
-    "react-dom": "19.0.0-rc-69d4b800-20241021",
+    "react": "19.0.9",
+    "react-dom": "19.0.9",
     "react-hot-toast": "^2.4.1",
     "react-resizable-panels": "^2.1.7",
     "sass": "^1.80.3",
@@ -51,7 +54,7 @@
     "@types/dotenv-safe": "^8.1.6",
     "@types/emoji-mart": "^3.0.14",
     "@types/geojson": "7946.0.14",
-    "@types/node": "^20",
+    "@types/node": "^24",
     "@types/pg": "^8.11.10",
     "@types/react": "^18",
     "@types/react-dom": "^18",
@@ -75,6 +78,6 @@
   },
   "packageManager": "pnpm@9.14.2",
   "overrides": {
-    "react-is": "^19.0.0-rc-69d4b800-20241021"
+    "react-is": "^19.0.0"
   }
 }
