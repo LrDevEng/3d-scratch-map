@@ -48,28 +48,27 @@ export default function Space({
       camera={{ position: [0, 0, 5] }}
     >
       <PerformanceMonitor>
-        <Suspense>
-          <AdaptiveEvents />
-          <AdaptiveDpr pixelated />
-          <ambientLight intensity={3} />
-          <Preload all />
-          {showHeroText && (
+        <AdaptiveEvents />
+        <AdaptiveDpr pixelated />
+        <ambientLight intensity={3} />
+        {/* Hero text and earth load independently, so the earth never waits for the hero text */}
+        {showHeroText && (
+          <Suspense fallback={null}>
             <HeroText
               text="Terra Scratch"
               position={[-2.25, 0.9, 2.5]}
               fontSize={0.5}
             />
-          )}
-          {showHeroText && (
             <HeroText
               text="start your journey today"
               position={[-2, 0, 2.5]}
               fontSize={0.25}
             />
-          )}
-          <Suspense>
-            <Earth orbitControlsMaxDist={starRadius} {...earthProps} />
           </Suspense>
+        )}
+        <Suspense fallback={null}>
+          <Earth orbitControlsMaxDist={starRadius} {...earthProps} />
+          <Preload all />
         </Suspense>
         <Starfield starRadius={starRadius} rotate={rotateStars} />
       </PerformanceMonitor>

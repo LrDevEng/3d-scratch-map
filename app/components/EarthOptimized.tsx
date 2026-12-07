@@ -9,7 +9,6 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Mesh, MeshBasicMaterial } from 'three';
 import { ConicPolygonGeometry } from 'three-conic-polygon-geometry';
 import { GeoJsonGeometry } from 'three-geojson-geometry';
-import { v4 as uuid } from 'uuid';
 import { useCameraZoom } from '../stores/useControls';
 import { useEarthRef } from '../stores/useEarth';
 
@@ -78,7 +77,7 @@ export default function Earth({
   axisColorY = 'blue',
   axisColorZ = 'green',
   sphereRadius = 2,
-  sphereResolution = 500,
+  sphereResolution = 128,
   borderLineRadius = 2.025,
   borderLineColor = 'black',
   countryPolygonRadiusMin = 2,
@@ -92,7 +91,7 @@ export default function Earth({
   orbitControlsMinDist = 2.5,
   orbitControlsEnableZoom = false,
   orbitControlsEnableRotate = false,
-  texture = '/textures/texture_earth_map_10k.jpg',
+  texture = '/textures/texture_earth_map_4k.webp',
   renderCountryPolygons = true,
   renderCountryBorders = true,
   rotateSelf = true,
@@ -302,7 +301,12 @@ export default function Earth({
     <mesh position={[0, 0, 0]} ref={refEarth || refGlobe} visible={false}>
       {/* Text 2D */}
       {showCountryText && (
-        <Text ref={refText} position={[0, 2.5, 0]} fontSize={0.5}>
+        <Text
+          ref={refText}
+          position={[0, 2.5, 0]}
+          fontSize={0.5}
+          font="/fonts/quicksand-semi-bold.woff"
+        >
           {' '}
         </Text>
       )}
@@ -457,7 +461,7 @@ export default function Earth({
                     country.conicPolygons.map((conicPolygon) => {
                       return (
                         <mesh
-                          key={`country-multi-polygon-${country.adm0A3}-${uuid()}`}
+                          key={`country-multi-polygon-${country.adm0A3}-${conicPolygon.uuid}`}
                           geometry={conicPolygon}
                           material={baseMaterial}
                           onDoubleClick={(event) => {

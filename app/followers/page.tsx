@@ -42,7 +42,7 @@ export default async function Followers() {
       <div
         className="relative pt-24 flex w-full flex-col items-center px-8 flex-grow"
         style={{
-          backgroundImage: "url('/images/bg-image.jpg')",
+          backgroundImage: "url('/images/bg-image.webp')",
           backgroundSize: '700px 700px',
           backgroundRepeat: 'repeat',
         }}
