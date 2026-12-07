@@ -18,7 +18,7 @@ export default async function Home() {
   }
 
   return (
-    <div className="flex flex-col overflow-y-auto overflow-x-hidden h-[calc(100vh-5rem)] min-h-[300px] border-l-2 border-[#424242] bg-[url('/images/bg-image.jpg')] bg-contain">
+    <div className="flex flex-col overflow-y-auto overflow-x-hidden h-[calc(100vh-5rem)] min-h-[300px] border-l-2 border-[#424242] bg-[url('/images/bg-image.webp')] bg-contain">
       <div className="flex flex-grow flex-col items-center justify-evenly px-8 ">
         <div className="flex flex-col items-center text-center my-24">
           <h3 className="text-3xl">Welcome to</h3>

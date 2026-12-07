@@ -1,6 +1,6 @@
 'use client';
 
-import { Text3D, useMatcapTexture } from '@react-three/drei';
+import { Text3D, useTexture } from '@react-three/drei';
 import { type Vector3 } from '@react-three/fiber';
 
 type Props = {
@@ -10,11 +10,9 @@ type Props = {
 };
 
 export default function HeroText({ text, position, fontSize = 0.7 }: Props) {
-  // https://github.com/emmelleppi/matcaps
-  // 6D6050_C8C2B9_A2998E_B4AA9F with color #508418 or #5e9b1b
-  // 46804D_CBE9AC_90B57C_95D38F with color #508418 or #5e9b1b or #64a71d
-  // 4F4C45_A7AEAA_7A8575_9D97A2 with color #acd57f
-  const [matcapTexture] = useMatcapTexture('46804D_CBE9AC_90B57C_95D38F');
+  // Self-hosted matcap (green tones #46804D -> #CBE9AC), so the hero text
+  // does not depend on an external CDN while loading
+  const matcapTexture = useTexture('/textures/matcap_green.png');
 
   return (
     <mesh position={position}>

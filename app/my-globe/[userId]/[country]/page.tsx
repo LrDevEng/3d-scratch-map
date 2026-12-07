@@ -62,7 +62,7 @@ export default async function UserSpace(props: Props) {
     <div
       className="flex h-[calc(100vh-5rem)] min-h-[300px] w-full overflow-auto"
       style={{
-        backgroundImage: "url('/images/bg-image.jpg')",
+        backgroundImage: "url('/images/bg-image.webp')",
         backgroundSize: '700px 700px',
         backgroundRepeat: 'repeat',
       }}

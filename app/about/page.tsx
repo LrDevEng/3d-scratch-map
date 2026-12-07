@@ -13,7 +13,7 @@ export default function About() {
       <div
         className="relative px-8 pt-24 flex flex-col items-center flex-grow"
         style={{
-          backgroundImage: "url('/images/bg-image.jpg')",
+          backgroundImage: "url('/images/bg-image.webp')",
           backgroundSize: '700px 700px',
           backgroundRepeat: 'repeat',
         }}
